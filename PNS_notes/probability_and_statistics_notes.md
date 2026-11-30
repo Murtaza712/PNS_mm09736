@@ -46,7 +46,16 @@
   - [4. Independence of Random Variables](#4-independence-of-random-variables)
   - [5. Functions of Multiple Random Variables & 2D LOTUS](#5-functions-of-multiple-random-variables--2d-lotus)
   - [6. Independence, Expectation & Variance (Classic Exam Traps!)](#6-independence-expectation--variance-classic-exam-traps)
-- [10. Vocabulary Glossary](#10-vocabulary-glossary)
+- [10. Continuous Random Variables: PDFs, CDFs & Core Distributions (Weeks 12–14)](#10-continuous-random-variables-pdfs-cdfs--core-distributions-weeks-1214)
+  - [Curated Video Resource Hub](#curated-video-resource-hub-1)
+  - [1. Continuous Random Variables & Probability Density Functions (PDFs)](#1-continuous-random-variables--probability-density-functions-pdfs)
+  - [2. Continuous Expectation, LOTUS & Variance](#2-continuous-expectation-lotus--variance)
+  - [3. Continuous Uniform & Piecewise Constant Distributions](#3-continuous-uniform--piecewise-constant-distributions)
+  - [4. Exponential Distribution & The Memoryless Property](#4-exponential-distribution--the-memoryless-property)
+  - [5. Cumulative Distribution Functions (CDFs) — Unified Framework](#5-cumulative-distribution-functions-cdfs--unified-framework)
+  - [6. Normal (Gaussian) Distribution & Standardization](#6-normal-gaussian-distribution--standardization)
+  - [7. Conditioning CRVs on Events, Total Probability & Total Expectation](#7-conditioning-crvs-on-events-total-probability--total-expectation)
+- [11. Vocabulary Glossary](#11-vocabulary-glossary)
 
 ## Index of Proofs
 - [Proof 1 (De Morgan's Laws)](#proof-1)
@@ -1200,7 +1209,318 @@ $$\text{Var}(I_A) = P(A)(1 - P(A))$$
 
 ---
 
-## 10. Vocabulary Glossary
+## 10. Continuous Random Variables: PDFs, CDFs & Core Distributions (Weeks 12–14)
+
+### Curated Video Resource Hub
+*   **Primary Master Playlist:** [MIT RES.6-012: Introduction to Probability (Prof. John Tsitsiklis)](https://www.youtube.com/playlist?list=PLUl4u3cNGP60hI9ATjSFgLZpbNJ7myAg6) *(Weeks 12–14 slides and examples are drawn directly from Lectures 8–9 of this course)*.
+*   **PDFs & Continuous Intuition:** [MIT RES.6-012 L08.1: Probability Density Functions](https://youtu.be/8QFpZ3FndBc)
+*   **Uniform & Piecewise Constant PDFs:** [MIT RES.6-012 L08.2: Uniform & Piecewise Constant PDFs](https://www.youtube.com/watch?v=jPB9zI8F7rE)
+*   **Continuous Means & Variances:** [MIT RES.6-012 L08.3: Means & Variances](https://youtu.be/wOmfOJyxZ6M)
+*   **Uniform Mean & Variance:** [MIT RES.6-012 L08.4: Mean & Variance of the Uniform](https://www.youtube.com/watch?v=bXmDp8R8n8U)
+*   **Exponential Distribution (Intuition, Poisson Inverse & 5% Decay):** [zedstatistics: Exponential Distribution](https://youtu.be/2kg1O0j1J9c)
+*   **Exponential RV (Formal PDF & Moments):** [MIT RES.6-012 L08.5: Exponential Random Variables](https://www.youtube.com/watch?v=FOFtMqCxZt0)
+*   **Memorylessness of Exponential:** [MIT RES.6-012 L09.3: Memorylessness of the Exponential PDF](https://www.youtube.com/watch?v=3kxnPEDecIA)
+*   **CDFs (Unified Discrete & Continuous):** [MIT RES.6-012 L08.6: Cumulative Distribution Functions](https://www.youtube.com/watch?v=4QeL1ma_XJ0)
+*   **Normal (Gaussian) RVs:** [MIT RES.6-012 L08.8: Normal Random Variables](https://youtu.be/6UMv4vb4y7c)
+*   **Standard Normal Table & Standardization:** [MIT RES.6-012 L08.9: Calculation of Normal Probabilities](https://youtu.be/DrBIORgOzSA)
+*   **Conditioning a CRV on an Event:** [MIT RES.6-012 L09.1: Conditioning a Continuous Random Variable on an Event](https://youtu.be/mHj4A1gh_ws)
+*   **Total Probability & Total Expectation (CRVs):** [MIT RES.6-012 L09.4: Total Probability & Expectation Theorems](https://youtu.be/Mv8tuMBQk-g)
+
+---
+
+### 1. Continuous Random Variables & Probability Density Functions (PDFs)
+*(From [MIT RES.6-012 L08.1](https://youtu.be/8QFpZ3FndBc) and Week 12 Lecture 1 & 2 slides)*
+
+*   **Formalization:** A random variable $X: \Omega \to \mathbb{R}$ is **continuous** if its range is uncountably infinite (e.g., exact vehicle velocity, height, weight, or waiting time) *and* its probabilities can be described by a **Probability Density Function (PDF)** $f_X(x)$.
+*   **Discrete vs. Continuous Analogy (Point Masses vs. Snowfall):**
+    *   In a discrete RV, $1$ unit of probability mass is placed on isolated spikes ($p_X(x)$).
+    *   In a continuous RV, that same $1$ total unit of probability mass is **spread continuously across the real line** (like $1\text{ lb}$ of snow distributed along a road—some regions have deeper snow, others shallower).
+
+#### Fundamental PDF Formulas & Axioms:
+*   **Probability of an Interval (Area Under the Curve):**
+    <mark style="background-color: lightblue;">$$P(a \le X \le b) = \int_{a}^{b} f_X(x)\,dx$$</mark>
+*   **Two Required Properties of any Valid PDF:**
+    1.  **Non-negativity:** $f_X(x) \ge 0$ for all $x \in \mathbb{R}$.
+    2.  **Normalization:** Total area under the curve equals $1$:
+        <mark style="background-color: lightblue;">$$\int_{-\infty}^{\infty} f_X(x)\,dx = 1$$</mark>
+*   **Additivity Over Disjoint Intervals:**
+    $$P(1 \le X \le 3 \text{ or } 4 \le X \le 5) = P(1 \le X \le 3) + P(4 \le X \le 5) = \int_1^3 f_X(x)\,dx + \int_4^5 f_X(x)\,dx$$
+
+#### Why PDF Is *Density* (Not Probability!) & Why Single Points Have Zero Probability:
+*   **Small-Interval Interpretation:** For a tiny interval $[a, a + \delta]$ ($\delta > 0$ small), the area under the curve is approximately a rectangle of height $f_X(a)$ and width $\delta$:
+    <mark style="background-color: lightblue;">$$P(a \le X \le a + \delta) \approx f_X(a) \cdot \delta \implies f_X(a) \approx \frac{P(a \le X \le a + \delta)}{\delta}$$</mark>
+    Thus, **$f_X(x)$ has units of probability per unit length** (a density/concentration), NOT a raw probability.
+*   **Important Consequence ($f_X(x)$ can exceed $1$!):** Unlike a PMF ($p_X(x) \le 1$), **a PDF value $f_X(x)$ CAN be greater than $1$** (e.g., $f_X(x) = 2$ on $[0, 0.5]$ has area $2 \times 0.5 = 1$), as long as $f_X(x) \ge 0$ and the total integral is $1$.
+*   **Single Points Have Zero Probability:** Sending $\delta \to 0$ (or integrating from $a$ to $a$) gives:
+    <mark style="background-color: lightblue;">$$P(X = a) = \int_{a}^{a} f_X(x)\,dx = 0$$</mark>
+    Just as single geometric points have length $0$ yet infinitely many points form a line of positive length, single points have probability $0$ yet intervals have positive probability.
+*   **Endpoints Don't Matter:** Because $P(X=a) = P(X=b) = 0$:
+    $$P(a \le X \le b) = P(a < X < b) = P(a \le X < b) = P(a < X \le b)$$
+
+---
+
+### 2. Continuous Expectation, LOTUS & Variance
+*(From [MIT RES.6-012 L08.3](https://youtu.be/wOmfOJyxZ6M) and Week 12 Lecture 2 slides)*
+
+Every formula for expectation and variance in the continuous case mirrors the discrete case—simply replace **$p_X(x)$ with $f_X(x)\,dx$** and **$\sum$ with $\int$**.
+
+#### Expectation (Mean $\mu_X$):
+<mark style="background-color: lightblue;">$$\mathbb{E}[X] = \int_{-\infty}^{\infty} x\,f_X(x)\,dx$$</mark>
+*   **Why this formula works:** Chop the real line into infinitesimal bins $[x, x+dx]$. Each bin carries probability mass $f_X(x)\,dx$ at value $x$, so integrating $x \cdot f_X(x)\,dx$ computes the exact probability-weighted average.
+*   **Two Core Interpretations:**
+    1.  **Center of Gravity:** The balance point of the PDF curve (if the PDF is symmetric around $c$, then $\mathbb{E}[X] = c$).
+    2.  **Long-Run Average:** The average observed value over a very large number of independent repetitions of the experiment.
+*   **Mathematical Fine Print ($\int |x| f_X(x)\,dx < \infty$):** For $\mathbb{E}[X]$ to be well-defined and finite, we assume $\int_{-\infty}^{\infty} |x| f_X(x)\,dx < \infty$. Heavy-tailed distributions (like the **Pareto** or Cauchy distribution) can have tails so thick that this integral diverges, giving an infinite/undefined mean.
+*   **Bounds Property:** If $X \ge 0$, then $\mathbb{E}[X] \ge 0$. If $a \le X \le b$, then $a \le \mathbb{E}[X] \le b$.
+
+#### Expected Value Rule (LOTUS) & Linearity:
+To find the expected value of *any* function $g(X)$ without first finding the PDF of $Y = g(X)$:
+<mark style="background-color: lightblue;">$$\mathbb{E}[g(X)] = \int_{-\infty}^{\infty} g(x)\,f_X(x)\,dx$$</mark>
+*   **Special Case ($g(X) = X^2$):** $\mathbb{E}[X^2] = \int_{-\infty}^{\infty} x^2\,f_X(x)\,dx$.
+*   **Linearity of Expectation:** $\mathbb{E}[aX + b] = a\mathbb{E}[X] + b$.
+
+#### Variance & Standard Deviation:
+> [!IMPORTANT] Common Mistake Alert
+> $\int_{-\infty}^{\infty} x^2 f_X(x)\,dx$ is **$\mathbb{E}[X^2]$ (the second moment)**, NOT the variance! You must subtract $(\mathbb{E}[X])^2$ (or integrate $(x-\mu)^2 f_X(x)$) to get $\text{Var}(X)$.
+
+Applying the Expected Value Rule to $g(X) = (X - \mu)^2$:
+<mark style="background-color: lightblue;">$$\text{Var}(X) = \mathbb{E}[(X - \mu)^2] = \int_{-\infty}^{\infty} (x - \mu)^2 f_X(x)\,dx = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$$</mark>
+*   **Standard Deviation:** $\sigma_X = \sqrt{\text{Var}(X)}$ (measured in the same units as $X$).
+*   **Properties:**
+    *   $\text{Var}(X) \ge 0$
+    *   $\text{Var}(aX + b) = a^2\text{Var}(X)$ *(shifting by $+b$ doesn't change spread; scaling by $a$ scales variance by $a^2$)*.
+
+#### <mark style="background-color: lightgreen;">Worked Example: Variance of a Piecewise-Constant PDF (Week 12 Lecture 2)</mark>
+Given the piecewise-constant PDF:
+$$f_X(x) = \begin{cases} c_1 = \frac{2}{15}, & 15 \le x < 20 \\ c_2 = \frac{1}{15}, & 20 \le x \le 25 \\ 0, & \text{otherwise} \end{cases}$$
+*(Check normalization: $5 \cdot \frac{2}{15} + 5 \cdot \frac{1}{15} = \frac{10}{15} + \frac{5}{15} = 1$.)*
+1.  **Find Mean $\mathbb{E}[X]$:**
+    $$\mathbb{E}[X] = \int_{15}^{20} x\left(\frac{2}{15}\right)dx + \int_{20}^{25} x\left(\frac{1}{15}\right)dx = \frac{1}{15}(20^2 - 15^2) + \frac{1}{30}(25^2 - 20^2) = \frac{175}{15} + \frac{225}{30} = \frac{115}{6} \approx \mathbf{19.17}$$
+2.  **Find Second Moment $\mathbb{E}[X^2]$:**
+    $$\mathbb{E}[X^2] = \int_{15}^{20} x^2\left(\frac{2}{15}\right)dx + \int_{20}^{25} x^2\left(\frac{1}{15}\right)dx = \frac{2}{45}(20^3 - 15^3) + \frac{1}{45}(25^3 - 20^3) = \frac{9250 + 7625}{45} = \mathbf{375}$$
+3.  **Find Variance $\text{Var}(X)$:**
+    $$\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = 375 - \left(\frac{115}{6}\right)^2 = \frac{13500 - 13225}{36} = \frac{275}{36} \approx \mathbf{7.64}$$
+
+---
+
+### 3. Continuous Uniform & Piecewise Constant Distributions
+*(From [MIT RES.6-012 L08.2](https://www.youtube.com/watch?v=jPB9zI8F7rE) & [L08.4](https://www.youtube.com/watch?v=bXmDp8R8n8U))*
+
+A **Continuous Uniform RV** $X \sim U[a, b]$ models a value chosen completely at random over $[a, b]$ where all equal-length subintervals have equal probability.
+*   **PDF:** Flat rectangle of width $(b - a)$ and height $\frac{1}{b - a}$ (so area $= 1$):
+    <mark style="background-color: lightblue;">$$f_X(x) = \begin{cases} \dfrac{1}{b - a}, & a \le x \le b \\ 0, & \text{otherwise} \end{cases}$$</mark>
+*   **Mean (by integration or symmetry):**
+    <mark style="background-color: lightblue;">$$\mathbb{E}[X] = \int_a^b x \cdot \frac{1}{b - a}\,dx = \frac{a + b}{2}$$</mark>
+*   **Second Moment & Variance:**
+    $$\mathbb{E}[X^2] = \int_a^b x^2 \cdot \frac{1}{b-a}\,dx = \frac{b^3 - a^3}{3(b-a)} = \frac{a^2 + ab + b^2}{3}$$
+    <mark style="background-color: lightblue;">$$\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \frac{a^2 + ab + b^2}{3} - \frac{(a+b)^2}{4} = \frac{(b - a)^2}{12}, \qquad \sigma_X = \frac{b - a}{\sqrt{12}}$$</mark>
+    *(Notice the contrast with Discrete Uniform on $\{a, \dots, b\}$ where $\text{Var} = \frac{n^2 - 1}{12}$ and height is $\frac{1}{b - a + 1}$).*
+*   **Generalization — Piecewise Constant PDFs:** Step-function PDFs (like a histogram with rectangular blocks over $[a, b], [b, c], [c, d]$). Probabilities, means, and variances are computed by splitting the integral over each flat piece.
+
+---
+
+### 4. Exponential Distribution & The Memoryless Property
+*(From [zedstatistics: Exponential Distribution](https://youtu.be/2kg1O0j1J9c), [MIT RES.6-012 L08.5](https://www.youtube.com/watch?v=FOFtMqCxZt0) & [L09.3](https://www.youtube.com/watch?v=3kxnPEDecIA))*
+
+The **Exponential distribution** models the **waiting time** until the next event occurs in a Poisson process (events occurring independently at a constant average rate $\lambda > 0$).
+
+#### The Poisson–Exponential Relationship ("Inverse" Framing):
+| Distribution | Type | What It Measures | Parameter & Mean |
+| :--- | :--- | :--- | :--- |
+| **Poisson($\lambda$)** | Discrete | **Number of events** in a fixed time interval (e.g., visitors/hour) | Mean $= \lambda$ (rate) |
+| **Exponential($\lambda$)** | Continuous | **Time until the next event** / time between events (e.g., hours/visitor) | Mean $\mu = \dfrac{1}{\lambda}$ |
+
+*   *Intuition:* If visitors arrive at a website at rate $\lambda = 3\text{ visitors/hour}$, the average waiting time until the next visitor is $\mu = \frac{1}{3}\text{ hour} = 20\text{ minutes}$.
+
+#### PDF, CDF, Tail Probability & Moments:
+*   **PDF ($f_X(x)$):**
+    <mark style="background-color: lightblue;">$$f_X(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases} \qquad \left(\text{equivalently } \frac{1}{\mu}e^{-x/\mu}\right)$$</mark>
+*   **CDF ($F_X(x)$) & Tail Probability ($P(X \ge a)$):**
+    <mark style="background-color: lightblue;">$$F_X(x) = P(X \le x) = 1 - e^{-\lambda x} \quad (x \ge 0), \qquad P(X \ge a) = P(X > a) = \int_a^{\infty} \lambda e^{-\lambda x}\,dx = e^{-\lambda a}$$</mark>
+*   **Mean, Variance, and Standard Deviation** *(derived via integration by parts)*:
+    <mark style="background-color: lightblue;">$$\mathbb{E}[X] = \frac{1}{\lambda}, \qquad \mathbb{E}[X^2] = \frac{2}{\lambda^2}, \qquad \text{Var}(X) = \frac{1}{\lambda^2}, \qquad \sigma_X = \frac{1}{\lambda}$$</mark>
+    *(Unique signature: for an Exponential RV, the mean and standard deviation are equal!)*
+
+#### Why Is $f_X(x) = \lambda e^{-\lambda x}$ Shaped Like That & Why Is It Called "Exponential"?
+1.  **Calculus Link:** Differentiating the CDF $F_X(x) = 1 - e^{-\lambda x}$ directly yields $f_X(x) = \lambda e^{-\lambda x}$.
+2.  **Why It Peaks at $x = 0$ (No Bulge at the Mean!) and Ramps Downward:**
+    *   Suppose $\mu = 20\text{ min}$, so $\lambda = \frac{1}{20} = 0.05$ arrivals/min.
+    *   The chance of arriving in the *1st minute* is $\approx 5\%$ ($0.05$).
+    *   To arrive in the *2nd minute*, the visitor must **miss the 1st minute** ($\times 0.95$) and **arrive in the 2nd minute** ($\times 0.05$).
+    *   To arrive in the *3rd minute*, they must miss the 1st and 2nd minutes ($\times 0.95^2$) and arrive in the 3rd ($\times 0.05$).
+    *   In general, each successive minute multiplies the probability by $0.95$ (an exponential decay $0.95^t \leftrightarrow e^{-\lambda x}$).
+    *   Shrinking the minute to an infinitesimal slice $dx$:
+        $$P(x \le X \le x + dx) \approx \underbrace{e^{-\lambda x}}_{\text{no arrival in } [0,x]} \cdot \underbrace{\lambda\,dx}_{\text{arrival in } dx} \implies f_X(x) = \lambda e^{-\lambda x}$$
+    *   Notice that at $x = 0$, $f_X(0) = \lambda$ (the arrival rate itself).
+
+#### The Memoryless Property:
+An Exponential RV has **no memory of how long you have already waited**—it does not "age" or wear out:
+<mark style="background-color: lightblue;">$$P(X > s + t \mid X > s) = P(X > t) \quad \text{for all } s, t \ge 0$$</mark>
+*   **Proof (2 lines):**
+    $$P(X > s + t \mid X > s) = \frac{P(X > s + t \text{ and } X > s)}{P(X > s)} = \frac{P(X > s + t)}{P(X > s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(X > t)$$
+*   **Plain-English Meaning:** If a website averages $1$ visitor every $20$ minutes and you have already waited $s = 20$ minutes with zero visits ($X > 20$), the probability of getting a visit in the next $t = 1$ minute is *still the exact same $5\%$* as it was at minute $0$.
+*   **Discrete Counterpart:** The **Geometric** distribution (waiting for the first Heads) is the discrete analog and the only discrete memoryless distribution; the **Exponential** distribution is the unique continuous memoryless distribution.
+
+#### <mark style="background-color: lightgreen;">Worked Examples (Exponential RV)</mark>
+1.  **Website Visitors (`zedstatistics`):** Unique visitors arrive at $\lambda = 3\text{ per hour}$ ($\mu = 1/3\text{ hr} = 20\text{ min}$, so $\lambda_{\text{min}} = 1/20$).
+    *   **Arrival within $10$ minutes:** $P(X \le 10) = 1 - e^{-10/20} = 1 - e^{-0.5} \approx \mathbf{0.3935}$.
+    *   **Arrival after $30$ minutes:** $P(X > 30) = e^{-30/20} = e^{-1.5} \approx \mathbf{0.2231}$.
+    *   **Arrival at *exact* $15.000\dots$ minutes:** $P(X = 15) = \mathbf{0}$ (continuous RV).
+2.  **Sahara Meteorite (Week 12 Lecture 2, Example 3.5):** Time $X$ (in days) until a meteorite lands is Exponential with mean $1/\lambda = 10$ days ($\lambda = 1/10$). Currently midnight; find probability it lands between 6 a.m. ($1/4$ day) and 6 p.m. ($3/4$ day):
+    $$P\left(\frac{1}{4} \le X \le \frac{3}{4}\right) = P\left(X \ge \frac{1}{4}\right) - P\left(X > \frac{3}{4}\right) = e^{-\frac{1}{10}\cdot\frac{1}{4}} - e^{-\frac{1}{10}\cdot\frac{3}{4}} = e^{-1/40} - e^{-3/40} \approx \mathbf{0.0476}$$
+
+---
+
+### 5. Cumulative Distribution Functions (CDFs) — Unified Framework
+*(From [MIT RES.6-012 L08.6](https://www.youtube.com/watch?v=4QeL1ma_XJ0) and Week 13–14 slides)*
+
+Because discrete RVs use PMFs and continuous RVs use PDFs, we use a **single unified concept** that works for *all* random variables (discrete, continuous, and mixed):
+<mark style="background-color: lightblue;">$$F_X(x) = P(X \le x) \quad \text{for all } x \in \mathbb{R}$$</mark>
+
+#### Core Properties of Any CDF:
+1.  **Monotonically non-decreasing:** If $x_1 \le x_2$, then $F_X(x_1) \le F_X(x_2)$.
+2.  **Boundary limits:** $\lim_{x \to -\infty} F_X(x) = 0$ and $\lim_{x \to \infty} F_X(x) = 1$.
+3.  **Discrete vs. Continuous Shapes:**
+    *   **Discrete RVs:** $F_X(x) = \sum_{k \le x} p_X(k)$ is a **piecewise-constant staircase** that jumps upward at each mass point (height of jump $= p_X(k)$) and is right-continuous. To recover PMF from CDF on integers: $p_X(k) = F_X(k) - F_X(k - 1)$.
+    *   **Continuous RVs:** $F_X(x)$ has **no jumps** (it is a continuous curve) because $P(X=x) = 0$ everywhere.
+4.  **The Calculus Bridge (Continuous RVs):**
+    <mark style="background-color: lightblue;">$$F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt, \qquad f_X(x) = \frac{dF_X}{dx}(x) \quad (\text{where } f_X \text{ is continuous})$$</mark>
+    *   *Uniform $U[a,b]$ CDF:* Linear ramp $F_X(x) = \frac{x-a}{b-a}$ on $[a,b]$ ($0$ for $x < a$, $1$ for $x > b$).
+    *   *Triangular PDF $f_X(x) = \frac{2(x-a)}{(b-a)^2}$ on $[a,b]$:* Quadratic CDF $F_X(x) = \frac{(x-a)^2}{(b-a)^2}$ on $[a,b]$.
+
+#### Why CDFs Are a Problem-Solving Superpower (The "Max of Independent RVs" Trick):
+Whenever you see **$X = \max\{X_1, X_2, \dots, X_n\}$**, finding the PMF or PDF directly is messy—always find the **CDF first**, because:
+$$\{ \max(X_1, \dots, X_n) \le k \} \iff \{ X_1 \le k \text{ and } X_2 \le k \text{ and } \dots \text{ and } X_n \le k \}$$
+If $X_1, \dots, X_n$ are independent, this splits cleanly into a product:
+<mark style="background-color: lightblue;">$$F_X(k) = P(X_1 \le k) \cdot P(X_2 \le k) \cdots P(X_n \le k)$$</mark>
+
+*   **<mark style="background-color: lightgreen;">Example 1 (Discrete): Best-of-3 Test Score / "n − 2 Policy" (Week 14 Lecture 1)</mark>**
+    *   Take a test 3 times independently; each score $X_i \sim \text{Discrete Uniform}\{1, \dots, 10\}$. Final score $X = \max\{X_1, X_2, X_3\}$.
+    *   For integer $k \in \{1, \dots, 10\}$: $F_X(k) = P(X_1 \le k)P(X_2 \le k)P(X_3 \le k) = \left(\frac{k}{10}\right)^3$.
+    *   Recover PMF: $p_X(k) = F_X(k) - F_X(k - 1) = \left(\frac{k}{10}\right)^3 - \left(\frac{k-1}{10}\right)^3$.
+*   **<mark style="background-color: lightgreen;">Example 2 (Continuous): Constructing a Piecewise CDF (Week 14 Lecture 2)</mark>**
+    *   Let $X = \max\{X_1, X_2, X_3\}$ where $X_1 \sim U[0,1]$, $X_2 \sim U[0,2]$, $X_3 \sim U[0,4]$ independently.
+    *   Multiply $F_{X_1}(k) \cdot F_{X_2}(k) \cdot F_{X_3}(k)$ across each boundary ($0, 1, 2, 4$):
+        $$F_X(k) = \begin{cases} 0, & k < 0 \\ k \cdot \frac{k}{2} \cdot \frac{k}{4} = \dfrac{k^3}{8}, & 0 \le k < 1 \\ 1 \cdot \frac{k}{2} \cdot \frac{k}{4} = \dfrac{k^2}{8}, & 1 \le k < 2 \\ 1 \cdot 1 \cdot \frac{k}{4} = \dfrac{k}{4}, & 2 \le k < 4 \\ 1, & k \ge 4 \end{cases}$$
+
+---
+
+### 6. Normal (Gaussian) Distribution & Standardization
+*(From [MIT RES.6-012 L08.8](https://youtu.be/6UMv4vb4y7c), [L08.9](https://youtu.be/DrBIORgOzSA), and Week 14 Lectures 1 & 2)*
+
+The **Normal (Gaussian) distribution** is the single most important distribution in probability and statistics:
+1.  **Physical / Modeling Reason:** It models random noise or quantities arising from the **additive effect of many small independent factors** (measurement noise, heights, thermal noise).
+2.  **Mathematical Reason (Central Limit Theorem preview):** The sum of many independent, identically distributed RVs (even non-normal ones!) has an approximately Normal CDF.
+
+#### Standard Normal vs. General Normal:
+*   **Standard Normal RV ($Y \sim \mathcal{N}(0, 1)$):** Mean $\mu = 0$, Variance $\sigma^2 = 1$:
+    <mark style="background-color: lightblue;">$$f_Y(y) = \frac{1}{\sqrt{2\pi}} e^{-y^2/2}, \qquad y \in \mathbb{R}$$</mark>
+    *   *Why $\frac{1}{\sqrt{2\pi}}$?* Calculus proves $\int_{-\infty}^{\infty} e^{-y^2/2}\,dy = \sqrt{2\pi}$, so $\frac{1}{\sqrt{2\pi}}$ normalizes the total area to $1$.
+    *   *Mean & Variance:* Symmetry around $0 \implies \mathbb{E}[Y] = 0$; integration by parts gives $\text{Var}(Y) = 1$.
+*   **General Normal RV ($X \sim \mathcal{N}(\mu, \sigma^2)$):** Mean $\mu \in \mathbb{R}$, Variance $\sigma^2 > 0$ ($\sigma > 0$):
+    <mark style="background-color: lightblue;">$$f_X(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right), \qquad x \in \mathbb{R}$$</mark>
+    *   **Role of $\mu$:** Centers the bell curve at $x = \mu$.
+    *   **Role of $\sigma$:** Controls width/spread. Smaller $\sigma$ makes the quadratic $\frac{(x-\mu)^2}{2\sigma^2}$ rise faster, so $e^{-\text{quadratic}}$ drops off faster $\implies$ a **taller, narrower** bell curve.
+
+#### Linear Functions Preserve Normality:
+If $X \sim \mathcal{N}(\mu, \sigma^2)$ and $Y = aX + b$:
+<mark style="background-color: lightblue;">$$Y \sim \mathcal{N}(a\mu + b,\; a^2\sigma^2)$$</mark>
+*(Note: If $a = 0$, $Y = b$ is a constant—treated by convention as a "degenerate normal" with mean $b$ and variance $0$.)*
+
+#### Standardization & Using the Standard Normal Table ($\Phi$):
+Because $e^{-x^2/2}$ has **no closed-form antiderivative**, we cannot integrate the Normal PDF by hand. Instead, we tabulate the CDF of the Standard Normal $Y \sim \mathcal{N}(0,1)$, denoted **$\Phi(y)$**:
+$$\Phi(y) = F_Y(y) = P(Y \le y)$$
+
+*   **Standardization Trick:** For *any* $X \sim \mathcal{N}(\mu, \sigma^2)$, define:
+    <mark style="background-color: lightblue;">$$Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1) \qquad \iff \qquad X = \mu + \sigma Z$$</mark>
+    *   *Why it works:* Subtracting $\mu$ shifts the center to $0$ ($\mathbb{E}[Z] = 0$), and dividing by $\sigma$ scales the spread to $1$ ($\text{Var}(Z) = \frac{1}{\sigma^2}\text{Var}(X) = 1$), measuring **"how many standard deviations away from $\mu$ is $X$?"**
+    *   Because normality is preserved under linear transformations, $Z$ is guaranteed to be $\mathcal{N}(0, 1)$, so every Normal probability reduces to:
+        <mark style="background-color: lightblue;">$$P(X \le x) = P\left(\frac{X - \mu}{\sigma} \le \frac{x - \mu}{\sigma}\right) = \Phi\left(\frac{x - \mu}{\sigma}\right)$$</mark>
+*   **Essential Table Identities (when table only lists $y \ge 0$):**
+    *   $\Phi(0) = 0.5$ *(symmetry around $0$)*
+    *   **Negative values (Symmetry):** $\Phi(-y) = P(Z \le -y) = P(Z \ge y) = 1 - \Phi(y)$
+    *   **Intervals:** $P(a \le X \le b) = \Phi\left(\frac{b - \mu}{\sigma}\right) - \Phi\left(\frac{a - \mu}{\sigma}\right)$
+
+#### <mark style="background-color: lightgreen;">Worked Examples (Normal Distribution)</mark>
+1.  **Interval Probability (MIT L08.9 & Week 14 Lecture 1):** Let $X \sim \mathcal{N}(6, 4)$ (so $\mu = 6$, $\sigma = \sqrt{4} = 2$). Find $P(2 \le X \le 8)$:
+    $$P(2 \le X \le 8) = P\left(\frac{2-6}{2} \le Z \le \frac{8-6}{2}\right) = P(-2 \le Z \le 1) = \Phi(1) - \Phi(-2)$$
+    $$= \Phi(1) - \big(1 - \Phi(2)\big) = 0.8413 - (1 - 0.9772) = \mathbf{0.8185}$$
+2.  **Example: Ice Age / Annual Snowfall (Week 14 Lecture 1, Example 3.7):** Annual snowfall $X \sim \mathcal{N}(60, 20^2)$ ($\mu = 60, \sigma = 20$). Find probability snowfall is at least $80$ inches:
+    $$P(X \ge 80) = P\left(\frac{X - 60}{20} \ge \frac{80 - 60}{20}\right) = P(Z \ge 1) = 1 - \Phi(1) = 1 - 0.8413 = \mathbf{0.1587}$$
+3.  **Example: "I Can't Hear You" — Signal Detection (Week 14 Lecture 1, Example 3.8):** A binary signal $s \in \{-1, +1\}$ is sent over a noisy channel that adds $N \sim \mathcal{N}(0, \sigma^2)$. The receiver outputs $+1$ if $s + N \ge 0$ and $-1$ if $s + N < 0$. Find the probability of error:
+    *   If $s = -1$ is sent, error happens when $-1 + N \ge 0 \iff N \ge 1$:
+        $$P(\text{error} \mid s = -1) = P(N \ge 1) = 1 - P\left(\frac{N - 0}{\sigma} < \frac{1 - 0}{\sigma}\right) = 1 - \Phi\left(\frac{1}{\sigma}\right)$$
+    *   If $s = +1$ is sent, error happens when $1 + N < 0 \iff N < -1$, which by symmetry gives the exact same value $1 - \Phi(1/\sigma)$.
+    *   For $\sigma = 1$: $P(\text{error}) = 1 - \Phi(1) = 1 - 0.8413 = \mathbf{0.1587}$.
+
+---
+
+### 7. Conditioning CRVs on Events, Total Probability & Total Expectation
+*(From [MIT RES.6-012 L09.1](https://youtu.be/mHj4A1gh_ws) and [L09.4](https://youtu.be/Mv8tuMBQk-g))*
+
+Just as discrete PMFs and expectations have conditional counterparts when an event $A$ (with $P(A) > 0$) occurs, **every continuous concept has an exact conditional counterpart**—simply replace summations with integrals and PMFs with PDFs.
+
+#### 7.1 Set-Based Integral Notation & Defining Conditional PDFs
+Rather than writing separate formulas for single intervals $[a, b]$, rays $(a, \infty)$, or unions $[1,3] \cup [4,5]$, we write **$X \in B$** for any subset $B \subseteq \mathbb{R}$, where **$B$ itself serves as the region (limits) of integration**:
+
+![Discrete vs. Continuous Set Notation and Conditional PDF Definition](./assets/crv_set_notation.png)
+
+*   **Unconditional:** $P(X \in B) = \displaystyle\int_B f_X(x)\,dx$
+*   **Conditional (Definition of $f_{X \mid A}(x)$):**
+    <mark style="background-color: lightblue;">$$P(X \in B \mid A) = \int_B f_{X \mid A}(x)\,dx$$</mark>
+    *(Because $f_{X \mid A}(x)$ is simply a legitimate PDF inside the conditional universe where $A$ has occurred, it satisfies $f_{X \mid A}(x) \ge 0$ and $\int_{-\infty}^{\infty} f_{X \mid A}(x)\,dx = 1$.)*
+
+#### 7.2 Conditional PDF When Conditioning on $X \in A$ (Chopping & Rescaling)
+When the conditioning event specifically restricts $X$ to a subset $A$ ($P(X \in A) > 0$):
+
+![Derivation of Conditional PDF f_{X|X in A}(x)](./assets/crv_conditional_pdf_derivation.png)
+
+<mark style="background-color: lightblue;">$$f_{X \mid X \in A}(x) = \begin{cases} \dfrac{f_X(x)}{P(A)}, & \text{if } x \in A \\ 0, & \text{if } x \notin A \end{cases}$$</mark>
+
+*   **Why the formula works (Small-Interval $\delta$-Cancellation):**
+    1.  If $x \notin A$, a tiny interval $[x, x+\delta]$ is disjoint from $A$, so $P(x \le X \le x+\delta \mid X \in A) = 0 \implies f_{X \mid X \in A}(x) = 0$.
+    2.  If $x \in A$, then $\{x \le X \le x+\delta\} \subseteq A$, so:
+        $$f_{X \mid X \in A}(x)\,\delta \approx P(x \le X \le x+\delta \mid X \in A) = \frac{P(x \le X \le x+\delta)}{P(A)} \approx \frac{f_X(x)\,\delta}{P(A)}$$
+        Canceling $\delta$ on both sides leaves $\dfrac{f_X(x)}{P(A)}$.
+*   **Visual Intuition (Red $\to$ Green Curve):** You **zero out** everything outside $A$, and **stretch the remaining curve upward** by $\frac{1}{P(A)}$ so it preserves the exact relative shape inside $A$ while re-normalizing the total area back to $1$.
+
+#### 7.3 Conditional Expectation & Conditional Expected Value Rule (LOTUS)
+Once $f_{X \mid A}(x)$ is known, it behaves like any ordinary PDF—just swap $f_X(x)$ for $f_{X \mid A}(x)$:
+
+![Conditional Expectation and Expected Value Rule](./assets/crv_conditional_expectation.png)
+
+<mark style="background-color: lightblue;">$$\mathbb{E}[X \mid A] = \int_{-\infty}^{\infty} x\,f_{X \mid A}(x)\,dx, \qquad \mathbb{E}[g(X) \mid A] = \int_{-\infty}^{\infty} g(x)\,f_{X \mid A}(x)\,dx$$</mark>
+
+*(In particular, conditional variance uses $\text{Var}(X \mid A) = \mathbb{E}[X^2 \mid A] - (\mathbb{E}[X \mid A])^2$.)*
+
+#### 7.4 Total Probability & Total Expectation Theorems (Divide and Conquer)
+Suppose the sample space is partitioned into disjoint scenarios $A_1, A_2, \dots, A_n$:
+
+![Total Probability and Total Expectation Theorems for CRVs](./assets/crv_total_prob_expectation.png)
+
+1.  **Total Probability Theorem (CDF form):** $F_X(x) = \sum_{i=1}^{n} P(A_i)\,F_{X \mid A_i}(x)$.
+2.  **Total Probability Theorem (PDF form — differentiate the CDF form):**
+    <mark style="background-color: lightblue;">$$f_X(x) = \sum_{i=1}^{n} P(A_i)\,f_{X \mid A_i}(x)$$</mark>
+3.  **Total Expectation Theorem (multiply by $x$ and integrate):**
+    <mark style="background-color: lightblue;">$$\mathbb{E}[X] = \sum_{i=1}^{n} P(A_i)\,\mathbb{E}[X \mid A_i]$$</mark>
+
+#### <mark style="background-color: lightgreen;">Worked Example: Bill Goes to the Supermarket (MIT L09.4)</mark>
+![Bill Goes to the Supermarket Worked Example](./assets/crv_bill_supermarket_example.png)
+
+*   **Scenario:** Bill goes to the supermarket shortly ($A_1$) with probability $P(A_1) = \frac{1}{3}$ at a time $X \sim U[0, 2]$ hours from now; or later in the day ($A_2$) with probability $P(A_2) = \frac{2}{3}$ at a time $X \sim U[6, 8]$ hours from now.
+*   **Step 1 — Conditional PDFs & Means:**
+    *   Given $A_1$: $f_{X \mid A_1}(x) = \frac{1}{2}$ on $[0, 2]$, and $\mathbb{E}[X \mid A_1] = \frac{0+2}{2} = \mathbf{1}$.
+    *   Given $A_2$: $f_{X \mid A_2}(x) = \frac{1}{2}$ on $[6, 8]$, and $\mathbb{E}[X \mid A_2] = \frac{6+8}{2} = \mathbf{7}$.
+*   **Step 2 — Overall PDF $f_X(x)$ (Total Probability for PDFs):**
+    $$f_X(x) = P(A_1)f_{X \mid A_1}(x) + P(A_2)f_{X \mid A_2}(x) = \begin{cases} \frac{1}{3} \cdot \frac{1}{2} = \mathbf{\frac{1}{6}}, & 0 \le x \le 2 \\ \frac{2}{3} \cdot \frac{1}{2} = \mathbf{\frac{1}{3}}, & 6 \le x \le 8 \\ 0, & \text{otherwise} \end{cases}$$
+    *(Area check: $2 \cdot \frac{1}{6} + 2 \cdot \frac{1}{3} = \frac{1}{3} + \frac{2}{3} = 1$.)*
+*   **Step 3 — Overall Mean $\mathbb{E}[X]$ (Total Expectation Theorem):**
+    $$\mathbb{E}[X] = P(A_1)\,\mathbb{E}[X \mid A_1] + P(A_2)\,\mathbb{E}[X \mid A_2] = \left(\frac{1}{3} \cdot 1\right) + \left(\frac{2}{3} \cdot 7\right) = \frac{1}{3} + \frac{14}{3} = \mathbf{5\text{ hours}}$$
+    *(Notice the center of gravity lands at $5$—right in the empty gap $(2,6)$ where Bill can never actually leave—because a $2/3$ weight at $7$ pulls twice as hard as a $1/3$ weight at $1$.)*
+
+---
+
+## 11. Vocabulary Glossary
 Here is a master list of all the terminology introduced in this document:
 
 *   **Sample Space ($\Omega$):** The set of all possible outcomes of an experiment.
@@ -1213,11 +1533,11 @@ Here is a master list of all the terminology introduced in this document:
 *   **Law of Total Probability:** A rule that expresses the total probability of an outcome by partitioning the sample space into distinct events.
 *   **Random Variable:** A function that maps outcomes of a random process to real numbers ($\Omega \rightarrow \mathbb{R}$).
 *   **Discrete Random Variable:** A random variable whose possible values are finite or countably infinite integers.
-*   **Continuous Random Variable:** A random variable whose possible values form a continuum/interval, where the probability of an exact point is zero and area represents probability.
+*   **Continuous Random Variable:** A random variable whose range is uncountably infinite and whose probabilities are described by a PDF, where single points have probability $0$ and area under the PDF represents probability.
 *   **Probability Mass Function (PMF):** A function $p_X(x) = P(X = x)$ giving the exact probability of each outcome for a discrete random variable.
-*   **Probability Density Function (PDF):** A function $f(x)$ for continuous variables where the area under the curve over an interval equals probability ($dP = f(x)dx$).
-*   **Cumulative Distribution Function (CDF):** A function $F(x) = P(X \le x)$ giving the total accumulated probability up to $x$. Its derivative is the PDF ($f(x) = \frac{dF(x)}{dx}$).
-*   **Expected Value (Mean):** The center of gravity or weighted average of all possible values of a random variable.
+*   **Probability Density Function (PDF):** A non-negative function $f_X(x)$ for continuous variables representing probability per unit length ($P(a \le X \le b) = \int_a^b f_X(x)\,dx$, total integral $= 1$).
+*   **Cumulative Distribution Function (CDF):** A unified function $F_X(x) = P(X \le x)$ giving the total accumulated probability up to $x$. For continuous RVs it is continuous with no jumps, and $f_X(x) = \frac{dF_X}{dx}(x)$.
+*   **Expected Value (Mean):** The center of gravity or probability-weighted average of all possible values of a random variable ($\int x f_X(x)\,dx$ for CRVs).
 *   **Linearity of Expectation:** The fundamental property that $E[aX + bY + c] = aE[X] + bE[Y] + c$, holding true even when $X$ and $Y$ are dependent.
 *   **Variance:** The expected squared deviation from the mean ($Var(X) = E[(X-\mu)^2] = E[X^2] - \mu^2$), measuring spread/dispersion.
 *   **Standard Deviation ($\sigma$):** The square root of variance, measuring spread in the original units of the variable.
@@ -1228,8 +1548,16 @@ Here is a master list of all the terminology introduced in this document:
 *   **Joint PMF ($p_{X,Y}(x, y)$):** A 2D function giving the simultaneous probability $P(X = x, Y = y)$ of two discrete random variables. Sums to 1 across the whole table.
 *   **Marginal PMF ($p_X(x), p_Y(y)$):** The individual PMF of a single random variable obtained by summing out ("squashing") the other variable from the joint distribution table.
 *   **Conditional PMF ($p_{X|Y}(x|y)$ or $p_{X|A}(x)$):** The updated probability mass function of an RV under a restricted sample space or given a specific value of another RV.
-*   **Conditional Expectation ($\mathbb{E}[X|Y=y]$):** The expected value of $X$ evaluated strictly within the conditional distribution of a given row/scenario.
-*   **Law of Total Expectation:** A divide-and-conquer rule stating that the unconditional expected value is the weighted average of conditional expected values: $\mathbb{E}[X] = \sum_y p_Y(y)\mathbb{E}[X|Y=y]$.
+*   **Conditional Expectation ($\mathbb{E}[X|Y=y]$ or $\mathbb{E}[X|A]$):** The expected value of $X$ evaluated strictly within a conditional distribution or given event $A$.
+*   **Law of Total Expectation:** A divide-and-conquer rule stating that the unconditional expected value is the weighted average of conditional expected values ($\sum_i P(A_i)\mathbb{E}[X|A_i]$ or $\sum_y p_Y(y)\mathbb{E}[X|Y=y]$).
 *   **Independent Random Variables:** Variables whose joint PMF factors into the product of their marginals ($p_{X,Y}(x,y) = p_X(x)p_Y(y)$) across every single cell.
 *   **Conditional Independence:** Variables that are dependent overall, but become independent when conditioned on a particular event or sub-region.
 *   **Indicator Random Variable ($I_A$):** A binary random variable that equals 1 if event $A$ occurs and 0 otherwise, where $\mathbb{E}[I_A] = P(A)$.
+*   **Continuous Uniform Distribution ($U[a, b]$):** A continuous distribution with constant PDF $\frac{1}{b-a}$ over $[a,b]$, mean $\frac{a+b}{2}$, and variance $\frac{(b-a)^2}{12}$.
+*   **Exponential Distribution ($\text{Exp}(\lambda)$):** The continuous waiting time between events in a Poisson process of rate $\lambda$, with PDF $\lambda e^{-\lambda x}$ ($x \ge 0$), mean $1/\lambda$, and variance $1/\lambda^2$.
+*   **Memoryless Property:** The defining property of the Exponential (and Geometric) distribution that past waiting time does not affect future waiting time: $P(X > s + t \mid X > s) = P(X > t)$.
+*   **Normal (Gaussian) Distribution ($\mathcal{N}(\mu, \sigma^2)$):** The symmetric bell-curve continuous distribution parameterized by mean $\mu$ and variance $\sigma^2$, modeling additive independent factors.
+*   **Standard Normal Distribution & $\Phi(y)$:** The canonical Normal distribution $\mathcal{N}(0, 1)$ with mean $0$ and variance $1$, whose tabulated CDF is denoted $\Phi(y) = P(Z \le y)$.
+*   **Standardization ($Z$-Score):** Converting any $\mathcal{N}(\mu, \sigma^2)$ RV to a Standard Normal RV via $Z = \frac{X - \mu}{\sigma}$ (measuring signed distance from the mean in units of $\sigma$).
+*   **Conditional PDF ($f_{X|A}(x)$):** The updated density curve of a continuous RV after conditioning on an event $A$; for $A = \{X \in A\}$, it zeroes out $x \notin A$ and rescales $f_X(x)$ by $1/P(A)$ inside $A$.
+*   **Total Probability Theorem for PDFs:** Expressing an unconditional PDF as a probability-weighted mixture of conditional PDFs over a partition $\{A_i\}$: $f_X(x) = \sum_i P(A_i)f_{X|A_i}(x)$.
